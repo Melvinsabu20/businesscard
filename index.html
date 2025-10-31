@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Visiting Card </title>
+
+  <style>
+    /* -------------------- VARIABLES -------------------- */
+:root {
+  --bg: #f4f4f4;          /* Page background */
+  --frame: #e0e0e0;       /* Outer frame color */
+  --card-bg: #ffffff;     /* Card background */
+  --muted: #4b4b4b;       /* Text color */
+  --link-brown: #8b4f3b;  /* Link underline color */
+}
+
+/* -------------------- GLOBAL RESET -------------------- */
+* {
+  box-sizing: border-box;
+}
+
+/* Base HTML + body styling */
+html, body {
+  height: 100%;
+  margin: 0;
+  background: var(--bg);
+  font-family: Georgia, "Times New Roman", serif;
+  color: var(--muted);
+}
+
+/* -------------------- PAGE FRAME -------------------- */
+.page-frame {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 30px;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.02), transparent);
+}
+
+/* Outer decorative border frame */
+.page-frame::before {
+  content: "";
+  display: block;
+  position: absolute;
+  inset: 24px;
+  border-radius: 8px;
+  box-shadow: 0 0 0 28px var(--frame);
+  pointer-events: none;
+}
+
+/* -------------------- VISITING CARD -------------------- */
+.visiting-card {
+  position: relative;
+  display: flex;
+  gap: 40px;
+  align-items: center;
+  background: var(--card-bg);
+  border-radius: 6px;
+  padding: 40px 48px;
+  width: 980px; /* wide horizontal style */
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+  border: 1px solid rgba(0, 0, 0, 0.03);
+}
+
+/* -------------------- PROFILE IMAGE -------------------- */
+.profile-image {
+  width: 320px;
+  min-width: 220px;
+  height: 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+/* Circle head */
+.avatar-circle {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  background: #bdbdbd;
+  margin-bottom: 10px;
+  box-shadow: inset 0 -6px 0 rgba(0,0,0,0.02);
+}
+
+/* Rounded top torso (reversed from previous design) */
+.avatar-bottom {
+  width: 220px;
+  height: 80px;
+  border-top-left-radius: 120px;
+  border-top-right-radius: 120px;
+  border-bottom-left-radius: 28px;
+  border-bottom-right-radius: 28px;
+  background: #bdbdbd;
+  transform: translateY(6px); /* slightly moved downward */
+}
+
+
+/* -------------------- DETAILS SECTION -------------------- */
+.details-section {
+  flex: 1;
+  padding-right: 10px;
+}
+
+/* Name styling */
+.name {
+  font-size: 34px;
+  margin: 0 0 18px 0;
+  color: #111;
+  letter-spacing: 0.4px;
+  font-weight: 700;
+}
+
+/* Profession text */
+.profession {
+  font-size: 18px;
+  margin: 0 0 18px 0;
+}
+
+/* Contact info lines */
+.contact {
+  font-size: 18px;
+  margin: 10px 0;
+  line-height: 1.6;
+}
+
+/* Hyperlink style (brown underline) */
+.details-section a {
+  color: var(--link-brown);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 500;
+}
+
+/* -------------------- RESPONSIVE: Tablet -------------------- */
+@media (max-width: 920px) {
+  .visiting-card {
+    width: 92%;
+    padding: 28px;
+    gap: 22px;
+  }
+  .profile-image { width: 160px; height: 160px; }
+  .avatar-circle { width: 84px; height: 84px; }
+  .avatar-bottom { width: 150px; height: 60px; }
+  .name { font-size: 26px; }
+  .profession, .contact { font-size: 16px; }
+}
+
+/* -------------------- RESPONSIVE: Mobile -------------------- */
+@media (max-width: 540px) {
+  .visiting-card {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+  }
+  .profile-image { margin-bottom: 10px; }
+  .details-section { padding-right: 0; }
+  .contact { margin: 8px 0; }
+}
+
+  </style>
+
+</head>
+<body>
+  <div class="page-frame">
+    <div class="visiting-card wide">
+
+      <div class="profile-image" aria-hidden="true">
+        <!-- Avatar built with shapes (circle + rounded rect) -->
+        <div class="avatar-circle"></div>
+        <div class="avatar-bottom"></div>
+      </div>
+
+      <div class="details-section">
+        <h1 class="name">John Doe</h1>
+        <p class="profession"><strong>Profession:</strong> Web Developer</p>
+        <p class="contact"><strong>Email:</strong> <a href="mailto:johndoe@example.com">johndoe@example.com</a></p>
+        <p class="contact"><strong>Phone:</strong> +123-456-7680</p>
+        <p class="contact"><strong>Website:</strong> <a href="http://www.example.com" target="_blank" rel="noopener">www.example.com</a></p>
+      </div>
+
+    </div>
+  </div>
+</body>
+</html>
